@@ -1,0 +1,50 @@
+rules:
+  - description: "Folder structure organization"
+    pattern: |
+      - Place all route pages under `/app/`
+      - Poll-related UI and logic goes in `/app/polls/`
+      - API routes (e.g. poll creation, voting) go in `/app/api/`
+      - Shared components go in `/components/`
+      - Database queries and Supabase logic go in `/lib/` or `/utils/`
+    example: |
+       Good: `/app/polls/create/page.tsx` for the poll creation page
+       Bad: `/pages/createPoll.tsx` (wrong folder)
+
+
+  - description: "Form handling"
+    pattern: |
+      - Always use `react-hook-form` for form state management
+      - Use `shadcn/ui` for form inputs, buttons, dialogs
+      - Validate inputs with `zod` schemas
+    example: |
+       Good: `useForm({ resolver: zodResolver(pollSchema) })`
+       Bad: `useState` for each input manually
+
+
+  - description: "Supabase integration"
+    pattern: |
+      - Use Supabase client from `/lib/supabaseClient.ts`
+      - Authentication flows must use Supabase Auth helpers
+      - Database queries must use RLS-protected Supabase tables
+    example: |
+       Good: `const { data } = await supabase.from("polls").insert([{ ... }])`
+       Bad: Raw SQL strings in code
+
+
+  - description: "Code scaffolding"
+    pattern: |
+      - When generating new features, prefer functional React Server Components where possible
+      - Use Suspense and Next.js streaming if fetching Supabase data
+      - Keep API logic in `/app/api/*/route.ts`
+    example: |
+       Good: `export async function POST(req: Request) {...}`
+       Bad: Mixing API logic inside a React component
+
+
+  - description: "AI refactoring/scaffolding expectations"
+    pattern: |
+      - When asked to scaffold, AI should:
+        1. Place files in correct folder
+        2. Use react-hook-form + shadcn/ui for forms
+        3. Use Supabase client for DB/auth
+        4. Follow file naming conventions: `page.tsx`, `route.ts`, `schema.ts`
